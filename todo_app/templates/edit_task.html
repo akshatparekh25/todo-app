@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="col-md-6 mx-auto">
+  <div class="card shadow-sm p-3">
+    <h4 class="mb-3">Edit Task</h4>
+    <form method="POST">{% csrf_token %}
+      <input type="text" name="title" value="{{ task.title }}" class="form-control mb-2" required>
+      <textarea name="description" class="form-control mb-2">{{ task.description }}</textarea>
+      <input type="date" name="due_date" value="{{ task.due_date }}" class="form-control mb-2" required>
+
+      <label class="form-label">Priority</label>
+      <select name="priority" class="form-select mb-3">
+        <option value="High" {% if task.priority == 'High' %}selected{% endif %}>High 🔴</option>
+        <option value="Medium" {% if task.priority == 'Medium' %}selected{% endif %}>Medium 🟡</option>
+        <option value="Low" {% if task.priority == 'Low' %}selected{% endif %}>Low 🟢</option>
+      </select>
+
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" name="completed" id="completed" {% if task.completed %}checked{% endif %}>
+        <label class="form-check-label" for="completed">Mark as completed</label>
+      </div>
+
+      <button class="btn btn-success">Update</button>
+      <a class="btn btn-secondary ms-2" href="{% url 'dashboard' %}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Dashboard</h3>
+<div class="row text-center">
+  <div class="col-md-3 mb-3"><div class="card"><div class="card-body"><h4>{{ total }}</h4><p>Total Tasks</p></div></div></div>
+  <div class="col-md-3 mb-3"><div class="card"><div class="card-body"><h4>{{ completed }}</h4><p>Completed</p></div></div></div>
+  <div class="col-md-3 mb-3"><div class="card"><div class="card-body"><h4>{{ pending }}</h4><p>Pending</p></div></div></div>
+  <div class="col-md-3 mb-3"><div class="card"><div class="card-body"><h4>{{ overdue }}</h4><p>Overdue</p></div></div></div>
+</div>
+{% endblock %}

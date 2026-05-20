@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>{{ heading }}</h3>
+  <div>
+    <a class="btn btn-sm btn-primary" href="{% url 'add_task' %}">+ Add Task</a>
+  </div>
+</div>
+
+<form method="GET" class="mb-3 d-flex align-items-center gap-2">
+  <label class="mb-0">Filter by priority:</label>
+  <select name="priority" class="form-select w-auto" onchange="this.form.submit()">
+    <option value="" {% if priority_filter == 'All' or not priority_filter %}selected{% endif %}>All</option>
+    <option value="High" {% if priority_filter == 'High' %}selected{% endif %}>High 🔴</option>
+    <option value="Medium" {% if priority_filter == 'Medium' %}selected{% endif %}>Medium 🟡</option>
+    <option value="Low" {% if priority_filter == 'Low' %}selected{% endif %}>Low 🟢</option>
+  </select>
+</form>
+
+<div class="row g-3">
+  {% for task in tasks %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body d-flex flex-column justify-content-between">
+        <div>
+          <h5 class="card-title {% if task.completed %}text-decoration-line-through text-muted{% elif task.is_overdue %}text-danger{% endif %}">
+            {{ task.title }}
+          </h5>
+          <p class="card-text mb-1">{{ task.description }}</p>
+          <small class="text-muted">Due: {{ task.due_date }}</small>
+          <div class="mt-2">
+            {% if task.priority == 'High' %}
+              <span class="badge bg-danger">High</span>
+            {% elif task.priority == 'Medium' %}
+              <span class="badge bg-warning text-dark">Medium</span>
+            {% else %}
+              <span class="badge bg-success">Low</span>
+            {% endif %}
+            {% if task.completed %}
+              <span class="badge bg-success ms-1">Completed</span>
+            {% elif task.is_overdue %}
+              <span class="badge bg-danger ms-1">Overdue</span>
+            {% else %}
+              <span class="badge bg-secondary ms-1">Pending</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="mt-3 d-flex justify-content-end gap-2">
+          <a href="{% url 'edit_task' task.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+          <form method="POST" action="{% url 'delete_task' task.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="alert alert-light text-center">No tasks found.</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
